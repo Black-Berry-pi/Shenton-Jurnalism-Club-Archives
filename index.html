@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1c3664">
+    <meta
+      name="description"
+      content="Explore the Shenton College newsletter archive."
+    >
+    <title>Newsletter Archive | Shenton College</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Shenton College archive home">
+        <span class="wordmark__text">
+          <strong>Shenton College</strong>
+          <span>Journalism Club Archives</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#archive">Newsletters</a>
+        <a href="#manage">Editor</a>
+        <a href="#about">About the archive</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero__copy">
+          <p class="eyebrow"><span></span> Stories from our community</p>
+          <h1 id="hero-title">A school year,<br> <em>in every issue.</em></h1>
+          <p class="hero__intro">
+            Browse the Shenton College newsletter archive: a growing collection
+            of the people, ideas and moments that make up our school story.
+          </p>
+          <a class="button button--primary" href="#archive">
+            Explore the archive <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <div class="paper paper--back"></div>
+          <div class="paper paper--front">
+            <span class="paper__label">SHENTON COLLEGE · ARCHIVE</span>
+            <span class="paper__rule"></span>
+            <span class="paper__headline">The stories<br>that stay with us</span>
+            <span class="paper__scribble">A collection of school life</span>
+            <span class="paper__sun"></span>
+          </div>
+          <span class="hero__art-note">EST. WITH EVERY ISSUE</span>
+        </div>
+        <span class="hero__index" aria-hidden="true">01 / ARCHIVE</span>
+      </section>
+
+      <section class="archive-section" id="archive" aria-labelledby="archive-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow eyebrow--muted">The collection</p>
+            <h2 id="archive-title">Newsletter archive</h2>
+          </div>
+          <p class="section-heading__note">
+            Find an issue by year, term or keyword.
+          </p>
+        </div>
+
+        <div class="archive-notice" role="note">
+          <span class="archive-notice__icon" aria-hidden="true">i</span>
+          <p id="archive-notice-text" aria-live="polite">
+            Connecting to the newsletter archive...
+          </p>
+        </div>
+
+        <form class="filters" role="search" onsubmit="return false">
+          <label class="search-field">
+            <span class="sr-only">Search newsletters</span>
+            <span class="search-field__icon" aria-hidden="true">⌕</span>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search newsletters..."
+              autocomplete="off"
+            >
+          </label>
+          <label class="year-filter">
+            <span class="sr-only">Filter by year</span>
+            <select id="year-filter">
+              <option value="all">All years</option>
+            </select>
+          </label>
+        </form>
+
+        <div class="results-line">
+          <p id="results-count" aria-live="polite">Loading archive...</p>
+          <span>Newest first</span>
+        </div>
+        <div class="issue-grid" id="issue-grid"></div>
+        <p class="empty-state" id="empty-state" hidden></p>
+      </section>
+
+      <section class="manage-section" id="manage" aria-labelledby="manage-title">
+        <div class="manage-section__heading">
+          <p class="eyebrow eyebrow--muted">For archive editors</p>
+          <h2 id="manage-title">Manage newsletters</h2>
+          <p>This archive runs on this computer. Only someone with the local upload key can add newsletters.</p>
+        </div>
+        <div class="editor-card">
+          <p class="editor-card__status" id="service-status" role="status" aria-live="polite">
+            Connecting to the local archive...
+          </p>
+          <form class="editor-login" id="login-form" hidden>
+            <label>
+              Local upload key
+              <input
+                name="token"
+                type="password"
+                autocomplete="current-password"
+                required
+              >
+            </label>
+            <button class="editor-button" type="submit">Unlock uploads</button>
+          </form>
+          <div class="editor-session" id="editor-session" hidden>
+            <p id="editor-identity"></p>
+            <button class="editor-button editor-button--quiet" id="signout-button" type="button">
+              Sign out
+            </button>
+          </div>
+          <form class="upload-form" id="upload-form" hidden>
+            <div class="upload-form__grid">
+              <label>
+                Year
+                <input
+                  name="year"
+                  type="number"
+                  min="1900"
+                  max="2100"
+                  required
+                >
+              </label>
+              <label>
+                Term
+                <select name="term" required>
+                  <option value="Term 1">Term 1</option>
+                  <option value="Term 2">Term 2</option>
+                  <option value="Term 3">Term 3</option>
+                  <option value="Term 4">Term 4</option>
+                  <option value="Other">Other</option>
+                </select>
+              </label>
+              <label class="upload-form__wide">
+                Short description <span>(optional)</span>
+                <textarea name="description" rows="3" maxlength="500"></textarea>
+              </label>
+              <label class="upload-form__wide">
+                Newsletter PDF <span>(up to 500 MB)</span>
+                <input name="file" type="file" accept=".pdf,application/pdf" required>
+              </label>
+            </div>
+            <div class="upload-form__actions">
+              <p id="upload-status" role="status" aria-live="polite"></p>
+              <button class="editor-button" id="upload-button" type="submit">
+                Upload newsletter
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="about-section" id="about" aria-labelledby="about-title">
+        <div class="about-section__mark" aria-hidden="true">ARCHIVE</div>
+        <div class="about-section__copy">
+          <p class="eyebrow">Kept for the community</p>
+          <h2 id="about-title">Every issue holds<br>a piece of our story.</h2>
+          <p>
+            This archive is a home for Shenton College newsletters and the
+            memories they carry. As verified issues are gathered, they can be
+            added here with their issue year and original PDF.
+          </p>
+        </div>
+        <a class="about-section__link" href="#archive">
+          Back to the collection <span aria-hidden="true">↑</span>
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark wordmark--footer" href="#top">
+        <span class="wordmark__text">
+          <strong>Shenton College</strong>
+          <span>Journalism Club Archives</span>
+        </span>
+      </a>
+      <p>Preserving the stories that bring us together.</p>
+      <span class="site-footer__year">SHENTON COLLEGE · ARCHIVE</span>
+    </footer>
+
+  </body>
+</html>
