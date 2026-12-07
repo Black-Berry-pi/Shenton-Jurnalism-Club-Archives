@@ -6,6 +6,7 @@ import errno
 import json
 import os
 import secrets
+import socket
 import threading
 import uuid
 from datetime import datetime, timezone
@@ -23,6 +24,15 @@ MAX_FILE_SIZE = 500 * 1024 * 1024
 TERMS = ("Term 1", "Term 2", "Term 3", "Term 4", "Other")
 TERM_ORDER = {term: index for index, term in enumerate(TERMS)}
 LOCK = threading.Lock()
+
+
+def get_lan_ip():
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as route_probe:
+            route_probe.connect(("192.0.2.1", 80))
+            return route_probe.getsockname()[0]
+    except OSError:
+        return None
 
 
 class InvalidUpload(ValueError):
@@ -323,14 +333,19 @@ class ArchiveHandler(SimpleHTTPRequestHandler):
 def main():
     ArchiveHandler.upload_token = load_or_create_upload_token()
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", 8000), ArchiveHandler)
+        server = ThreadingHTTPServer(("0.0.0.0", 8000), ArchiveHandler)
     except OSError as error:
         if error.errno != errno.EADDRINUSE:
             raise
-        server = ThreadingHTTPServer(("127.0.0.1", 0), ArchiveHandler)
+        server = ThreadingHTTPServer(("0.0.0.0", 0), ArchiveHandler)
     server.daemon_threads = True
     port = server.server_address[1]
     print(f"Shenton College newsletter archive is running at http://127.0.0.1:{port}")
+    lan_ip = get_lan_ip()
+    if lan_ip:
+        print(f"On this Wi-Fi/LAN, open http://{lan_ip}:{port} on another computer")
+    else:
+        print(f"To connect from another computer, use this computer's LAN IP with port {port}")
     print("Local upload key (keep private):")
     print(ArchiveHandler.upload_token)
     print("Press Ctrl+C to stop the server.")
